@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Banking Application</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; background: #f4f4f4; }
+    h1 { color: #333; }
+    .account { background: white; padding: 15px; margin: 10px 0; border-radius: 8px; box-shadow: 0 0 5px #aaa; }
+    .log { background: black; color: lime; padding: 10px; margin-top: 20px; height: 200px; overflow-y: auto; font-family: monospace; }
+    button { margin: 5px; padding: 8px 15px; border: none; border-radius: 5px; cursor: pointer; }
+    button:hover { opacity: 0.8; }
+    .deposit { background: #28a745; color: white; }
+    .withdraw { background: #dc3545; color: white; }
+  </style>
+</head>
+<body>
+  <h1>Banking Application (Observer + Strategy + Command)</h1>
+
+  <div class="account" id="savings">
+    <h2>Savings Account (1% fee)</h2>
+    <p>Balance: <span id="savingsBalance">5000</span></p>
+    <button class="deposit" onclick="executeCommand(new DepositCommand(savingsAcc, 1000))">Deposit 1000</button>
+    <button class="withdraw" onclick="executeCommand(new WithdrawCommand(savingsAcc, 500))">Withdraw 500</button>
+  </div>
+
+  <div class="account" id="current">
+    <h2>Current Account (2% fee)</h2>
+    <p>Balance: <span id="currentBalance">10000</span></p>
+    <button class="deposit" onclick="executeCommand(new DepositCommand(currentAcc, 2000))">Deposit 2000</button>
+    <button class="withdraw" onclick="executeCommand(new WithdrawCommand(currentAcc, 1000))">Withdraw 1000</button>
+  </div>
+
+  <h3>Notifications</h3>
+  <div class="log" id="log"></div>
+
+  <script src="banking.js"></script>
+</body>
+</html>
